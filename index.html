@@ -52,16 +52,25 @@
   .lang-btn.active { background: var(--ff); border-color: var(--ff); color: #fff; }
 
   /* HEADER */
-  .header { background: #080812; color: #F0F0FF; padding: 48px 24px 40px; text-align: center; border-bottom: 1px solid var(--rule); }
+  .header { background: linear-gradient(160deg, #18082E 0%, #0C0C1E 50%, #1C0808 100%); color: #F0F0FF; padding: 56px 24px 48px; text-align: center; border-bottom: 1px solid rgba(255,122,89,.25); }
   .header-badge { display: inline-block; background: var(--ff); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .06em; padding: 4px 12px; border-radius: 2px; margin-bottom: 20px; }
-  .header h1 { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 5vw, 46px); line-height: 1.15; margin-bottom: 10px; color: #ffffff; }
+  .header h1 { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 5.5vw, 52px); line-height: 1.1; margin-bottom: 12px; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.4); }
   .header h1 span { color: var(--ff); }
-  .header .sub { color: #AAAACC; font-size: 15px; margin-bottom: 28px; }
-  .header-cta { display: inline-block; background: var(--ff); color: #fff; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 4px; text-decoration: none; border: 1.5px solid var(--ff); margin: 0 4px; transition: background .22s ease, color .22s ease, border-color .22s ease; }
-  .header-cta:hover { background: #fff; color: var(--ff); border-color: #fff; }
+  .header .sub { color: #C8C8E8; font-size: 16px; margin-bottom: 32px; }
+  /* Primary CTA — slide fill */
+  .header-cta { display: inline-block; position: relative; overflow: hidden; background: var(--ff); color: #fff; font-weight: 700; font-size: 15px; padding: 13px 32px; border-radius: 4px; text-decoration: none; border: 1.5px solid var(--ff); margin: 0 4px; transition: color .28s ease; z-index: 0; }
+  .header-cta::before { content: ''; position: absolute; inset: 0; background: #fff; transform: translateX(-100%); transition: transform .28s ease; z-index: -1; }
+  .header-cta:hover { color: var(--ff); }
+  .header-cta:hover::before { transform: translateX(0); }
   .header-cta:active { opacity: .88; }
-  .header-cta.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
-  .header-cta.ghost:hover { background: #fff; color: var(--ff); border-color: #fff; }
+  /* Ghost CTA — soft fade fill from centre */
+  .header-cta.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); font-size: 14px; padding: 12px 24px; transition: color .25s ease, border-color .25s ease, background .25s ease; }
+  .header-cta.ghost::before { display: none; }
+  .header-cta.ghost:hover { color: #fff; border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.12); }
+  /* Learn More — border brighten only, stays minimal */
+  .header-cta.learn { background: transparent; color: rgba(255,255,255,.6); border-color: rgba(255,255,255,.2); font-size: 13px; padding: 11px 20px; }
+  .header-cta.learn::before { display: none; }
+  .header-cta.learn:hover { color: #fff; border-color: rgba(255,255,255,.6); background: transparent; }
 
   .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
   .section { padding: 48px 0 0; }
@@ -126,15 +135,47 @@
   .cta-footer { background: var(--ff); border-top: none; color: #fff; padding: 48px 24px; text-align: center; margin-top: 48px; }
   .cta-footer h2 { font-family: 'DM Serif Display', serif; font-size: clamp(22px, 4vw, 34px); margin-bottom: 10px; color: #fff; }
   .cta-footer p { font-size: 14px; color: rgba(255,255,255,.8); margin-bottom: 24px; }
-  .cta-footer a { display: inline-block; background: #fff; color: var(--ff); font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 4px; text-decoration: none; margin: 0 6px 8px; border: 1.5px solid #fff; transition: background .22s ease, color .22s ease, border-color .22s ease; }
-  .cta-footer a:hover { background: var(--ff); color: #fff; border-color: #fff; }
+  /* Footer primary — slide fill (dark fill sweeps in over white) */
+  .cta-footer a { display: inline-block; position: relative; overflow: hidden; background: #fff; color: var(--ff); font-weight: 700; font-size: 15px; padding: 13px 32px; border-radius: 4px; text-decoration: none; margin: 0 5px 8px; border: 1.5px solid #fff; transition: color .28s ease; z-index: 0; }
+  .cta-footer a::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.12); transform: translateX(-100%); transition: transform .28s ease; z-index: -1; }
+  .cta-footer a:hover { color: var(--ff); }
+  .cta-footer a:hover::before { transform: translateX(0); }
   .cta-footer a:active { opacity: .88; }
-  .cta-footer a.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
-  .cta-footer a.ghost:hover { background: #fff; color: var(--ff); border-color: #fff; }
+  /* Footer Email Daniel ghost — soft fade fill */
+  .cta-footer a.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); font-size: 14px; padding: 12px 24px; transition: color .25s ease, border-color .25s ease, background .25s ease; }
+  .cta-footer a.ghost::before { display: none; }
+  .cta-footer a.ghost:hover { color: #fff; border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.12); }
+  /* Footer Learn More — stays minimal */
+  .cta-footer a.learn { background: transparent; color: rgba(255,255,255,.6); border-color: rgba(255,255,255,.2); font-size: 13px; padding: 11px 20px; }
+  .cta-footer a.learn::before { display: none; }
+  .cta-footer a.learn:hover { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }
 
   .divider { height: 1px; background: var(--rule); margin: 0; }
 
-  @media (max-width: 500px) { .entry-box { flex-direction: column; } }
+  @media (max-width: 600px) {
+    .entry-box { flex-direction: column; }
+    .tier-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .commission-grid { grid-template-columns: 1fr !important; }
+    .benefits-grid { grid-template-columns: 1fr !important; }
+    .estimator-row { grid-template-columns: 1fr !important; }
+    .est-readout { grid-template-columns: 1fr !important; }
+    .est-arrow { display: none !important; }
+    .est-header { flex-direction: column !important; align-items: flex-start !important; }
+    .est-tabs { flex-wrap: wrap; }
+    .container { padding: 0 12px; }
+    .header { padding: 32px 16px 28px; }
+    .header h1 { font-size: clamp(24px, 7vw, 36px); }
+    .header-cta { font-size: 13px; padding: 10px 18px; }
+    .section { padding: 32px 0 0; }
+    .multiplier-box { padding: 20px 16px; }
+    .mult-table { font-size: 12px; }
+    .mult-table td, .mult-table th { padding: 8px 6px; }
+    .section-title { font-size: clamp(22px, 6vw, 32px); }
+    .lang-bar { gap: 4px; padding: 8px 12px; }
+    .lang-btn { font-size: 11px; padding: 4px 10px; }
+    .step { padding: 14px 0; }
+    .cta-footer { padding: 36px 16px; }
+  }
 </style>
 </head>
 <body>
@@ -151,7 +192,7 @@
 <header class="header">
   <div style="display:inline-block;background:var(--ff);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 14px;border-radius:2px;margin-bottom:20px;text-transform:uppercase;">SEA Market</div>
   <h1>HubSpot Solutions<br><span style="color:var(--ff);">Partner Program</span></h1>
-  <p style="color:#AAAACC;font-size:17px;margin-bottom:32px;">Membership, tiers & commissions — Southeast Asia</p>
+  <p class="sub">Membership, tiers & commissions — Southeast Asia</p>
   <a href="https://calendar.app.google/pMvjfQm5zyniSN4f6" class="header-cta" target="_blank">Book Time →</a>
   <a href="mailto:dang@hubspot.com" class="header-cta ghost">Email Daniel →</a>
 </header>
@@ -162,7 +203,7 @@
   <!-- TIERS -->
   <div class="section">
     <h2 class="section-title" data-key="ttl_tiers">Partner Levels</h2>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
+    <div class="tier-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
         <div style="display:flex;flex-direction:column;align-items:center;text-align:center;background:#E9EBed;border-radius:12px;padding:20px 10px 16px;">
           <div style="width:120px;height:120px;display:flex;align-items:center;justify-content:center;">
             <img src="data:image/png;base64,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" style="width:112px;height:112px;object-fit:contain;display:block;transition:transform .2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
@@ -279,7 +320,7 @@
         <tbody>
           <tr>
             <td data-key="mt_src">Sourced deal (you bring the customer)</td>
-            <td>3 pts</td><td class="hi">6 pts</td>
+            <td>5 pts</td><td class="hi">10 pts</td>
           </tr>
           <tr>
             <td data-key="mt_ast">Assisted deal (HubSpot-sourced, you help close)</td>
@@ -293,56 +334,79 @@
       </table>
 
       <!-- POINTS ESTIMATOR -->
-      <div style="margin-top:28px;background:#12122A;border-radius:8px;padding:24px;">
-        <div style="font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--ff);margin-bottom:12px;text-transform:uppercase;" data-key="est_title">Points Estimator</div>
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
-          <label style="font-size:13px;color:#AAAACC;" data-key="est_label">Monthly deal value (USD)</label>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="color:#AAAACC;font-size:16px;">$</span>
-            <input id="dealVal" type="number" value="1000" min="100" step="100"
-              style="width:110px;background:#1E1E40;border:1px solid #333355;border-radius:4px;padding:8px 10px;color:#fff;font-size:15px;font-family:inherit;outline:none;" oninput="calcPts()">
-            <span style="color:#AAAACC;font-size:13px;" data-key="est_mrr">/mo MRR</span>
-          </div>
+      <div style="margin-top:32px;border:1.5px solid rgba(255,122,89,.35);border-radius:14px;overflow:hidden;background:#12122A;">
+
+        <!-- Header -->
+        <div style="padding:20px 24px 16px;border-bottom:1px solid rgba(255,255,255,.06);">
+          <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:3px;">🧮 Points Estimator</div>
+          <div style="font-size:13px;color:#7777AA;">See how many points your deal earns in SEA vs standard</div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div style="background:#1E1E40;border-radius:6px;padding:14px 16px;">
-              <div style="font-size:10px;color:#7777AA;margin-bottom:4px;letter-spacing:.04em;" data-key="card_src_std">SOURCED — STD</div>
-              <div id="r1" style="font-size:24px;font-weight:700;color:#AAAACC;">30 pts</div>
-              <div style="font-size:11px;color:#8888AA;margin-top:2px;" data-key="rate_3">3 pts per $100</div>
-            </div>
-            <div style="background:#1E1E40;border-radius:6px;padding:14px 16px;border:1px solid #FF7A5933;">
-              <div style="font-size:10px;color:var(--ff);margin-bottom:4px;letter-spacing:.04em;" data-key="card_src_sea">SOURCED — SEA</div>
-              <div id="r2" style="font-size:24px;font-weight:700;color:var(--ff);">60 pts</div>
-              <div style="font-size:11px;color:#8888AA;margin-top:2px;" data-key="rate_6">6 pts per $100</div>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div style="background:#1E1E40;border-radius:6px;padding:14px 16px;">
-              <div style="font-size:10px;color:#7777AA;margin-bottom:4px;letter-spacing:.04em;" data-key="card_ast_std">ASSISTED — STD</div>
-              <div id="r3" style="font-size:24px;font-weight:700;color:#AAAACC;">30 pts</div>
-              <div style="font-size:11px;color:#8888AA;margin-top:2px;" data-key="rate_3b">3 pts per $100</div>
-            </div>
-            <div style="background:#1E1E40;border-radius:6px;padding:14px 16px;border:1px solid #FF7A5933;">
-              <div style="font-size:10px;color:var(--ff);margin-bottom:4px;letter-spacing:.04em;" data-key="card_ast_sea">ASSISTED — SEA</div>
-              <div id="r4" style="font-size:24px;font-weight:700;color:var(--ff);">60 pts</div>
-              <div style="font-size:11px;color:#8888AA;margin-top:2px;" data-key="rate_6b">6 pts per $100</div>
+
+        <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:20px;">
+
+          <!-- Step 1: MRR Input -->
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#555577;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">① Deal MRR</div>
+            <div style="display:flex;align-items:stretch;border-radius:10px;overflow:hidden;border:2px solid var(--ff);background:#1A1A38;box-shadow:0 0 0 4px rgba(255,122,89,.1);" id="est-input-wrap">
+              <span style="padding:0 18px;font-size:16px;font-weight:800;color:#FF7A59;background:#1A0A04;display:flex;align-items:center;border-right:1px solid rgba(255,122,89,.25);white-space:nowrap;">$</span>
+              <input id="mrrInput" type="number" min="100" max="9999999" step="100" value="1000"
+                style="flex:1;background:transparent;border:none;padding:14px 14px;color:#fff;font-size:26px;font-weight:700;font-family:inherit;outline:none;min-width:0;" oninput="updateEstimator()"
+                onfocus="document.getElementById('est-input-wrap').style.boxShadow='0 0 0 4px rgba(255,122,89,.22)'"
+                onblur="document.getElementById('est-input-wrap').style.boxShadow='0 0 0 4px rgba(255,122,89,.1)'">
+              <span style="padding:0 14px;font-size:12px;font-weight:600;color:rgba(255,122,89,.5);background:#1A0A04;display:flex;align-items:center;border-left:1px solid rgba(255,122,89,.25);white-space:nowrap;">USD/mo</span>
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div style="background:#1E1E40;border-radius:6px;padding:14px 16px;">
-              <div style="font-size:10px;color:#7777AA;margin-bottom:4px;letter-spacing:.04em;" data-key="card_mgd_std">MANAGED — STD</div>
-              <div id="r5" style="font-size:24px;font-weight:700;color:#AAAACC;">10 pts</div>
-              <div style="font-size:11px;color:#8888AA;margin-top:2px;" data-key="rate_1">1 pt per $100</div>
-            </div>
-            <div style="background:#1E1E40;border-radius:6px;padding:14px 16px;border:1px solid #FF7A5933;">
-              <div style="font-size:10px;color:var(--ff);margin-bottom:4px;letter-spacing:.04em;" data-key="card_mgd_sea">MANAGED — SEA</div>
-              <div id="r6" style="font-size:24px;font-weight:700;color:var(--ff);">20 pts</div>
-              <div style="font-size:11px;color:#8888AA;margin-top:2px;" data-key="rate_2">2 pts per $100</div>
+
+          <!-- Step 2: Scenario -->
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#555577;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">② Deal Scenario</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button onclick="setDealType('sourced')" id="tab-sourced" style="padding:12px 14px;border-radius:8px;border:1.5px solid #FF7A59;background:rgba(255,122,89,.12);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s;text-align:left;">
+                Sourced only
+                <div style="font-size:10px;color:rgba(255,255,255,.55);font-weight:400;margin-top:2px;">You bring the customer</div>
+              </button>
+              <button onclick="setDealType('assisted')" id="tab-assisted" style="padding:12px 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.12);background:transparent;color:#AAAACC;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s;text-align:left;">
+                Assisted only
+                <div style="font-size:10px;color:rgba(255,255,255,.25);font-weight:400;margin-top:2px;">HubSpot leads, you close</div>
+              </button>
+              <button onclick="setDealType('sourced+managed')" id="tab-sourced+managed" style="padding:12px 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.12);background:transparent;color:#AAAACC;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s;text-align:left;">
+                Sourced + Managed
+                <div style="font-size:10px;color:rgba(255,255,255,.25);font-weight:400;margin-top:2px;">You close &amp; service the portal</div>
+              </button>
+              <button onclick="setDealType('assisted+managed')" id="tab-assisted+managed" style="padding:12px 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.12);background:transparent;color:#AAAACC;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s;text-align:left;">
+                Assisted + Managed
+                <div style="font-size:10px;color:rgba(255,255,255,.25);font-weight:400;margin-top:2px;">HubSpot closes, you service</div>
+              </button>
             </div>
           </div>
+
+          <!-- Step 3: Output breakdown -->
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#555577;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">③ Points Earned</div>
+            <div style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08);">
+              <!-- Column headers -->
+              <div style="display:grid;grid-template-columns:1fr 100px 100px;background:#1A1A38;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.08);">
+                <div style="font-size:10px;font-weight:700;color:#555577;letter-spacing:.08em;text-transform:uppercase;">Deal Type</div>
+                <div style="font-size:10px;font-weight:700;color:#555577;letter-spacing:.08em;text-transform:uppercase;text-align:center;">Standard</div>
+                <div style="font-size:10px;font-weight:700;color:var(--ff);letter-spacing:.08em;text-transform:uppercase;text-align:center;">SEA 2×</div>
+              </div>
+              <!-- Rows injected by JS -->
+              <div id="est-breakdown"></div>
+              <!-- Total row -->
+              <div style="display:grid;grid-template-columns:1fr 100px 100px;background:#1A1A38;padding:12px 14px;border-top:1px solid rgba(255,255,255,.1);">
+                <div style="font-size:13px;font-weight:700;color:#fff;">Total</div>
+                <div id="est-std" style="font-size:18px;font-weight:700;color:#AAAACC;text-align:center;line-height:1;">50</div>
+                <div id="est-sea" style="font-size:18px;font-weight:700;color:var(--ff);text-align:center;line-height:1;">100</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disclaimer -->
+          <div style="font-size:11px;color:#333355;text-align:center;line-height:1.6;">
+            Estimates are approximate. Actual points may vary based on HubSpot's calculation method. Confirm with your PDM.
+          </div>
+
         </div>
-        <div style="margin-top:10px;font-size:11px;color:#8888AA;" data-key="est_note">Points = (MRR ÷ 100) × rate. SEA rate is 2× standard.</div>
       </div>
 
       <div class="countries"><strong style="color:#AAAACC;" data-key="countries_label">Qualifying countries:</strong> Bangladesh · Brunei · Cambodia · China/Taiwan · Hong Kong · India · Indonesia · Laos · Malaysia · Maldives · Mongolia · Myanmar · Nepal · Pakistan · Philippines · Singapore · South Korea · Sri Lanka · Thailand · Timor-Leste · Vietnam</div>
@@ -440,7 +504,7 @@
   <p>Daniel Ng · Partner Growth Lead, SEA</p>
   <a href="https://calendar.app.google/pMvjfQm5zyniSN4f6" target="_blank" data-key="footer_book">Book Time</a>
   <a href="mailto:dang@hubspot.com" class="ghost" data-key="footer_email">Email Daniel</a>
-  <a href="https://hubspot.com/partners/solutions" class="ghost" target="_blank" data-key="footer_learn">Learn More</a>
+  <a href="https://hubspot.com/partners/solutions" class="ghost learn" target="_blank" data-key="footer_learn">Learn More</a>
   <p style="margin-top:20px;font-size:11px;opacity:.55;">HubSpot Solutions Partner Program · SEA Market · hubspot.com/solutions-partners-tiers-and-benefits-</p>
 </footer>
 
@@ -459,7 +523,7 @@ const T = {
     mt_src:"Sourced deal (you bring the customer)", mt_ast:"Assisted deal (HubSpot-sourced, you help close)", mt_mgd:"Managed (servicing existing portal)",
     est_title:"Points Estimator", est_label:"Monthly deal value (USD)", est_mrr:"/mo MRR", est_note:"Points = (MRR ÷ 100) × rate. SEA rate is 2× standard.",
     card_src_std:"SOURCED — STD", card_src_sea:"SOURCED — SEA", card_ast_std:"ASSISTED — STD", card_ast_sea:"ASSISTED — SEA", card_mgd_std:"MANAGED — STD", card_mgd_sea:"MANAGED — SEA",
-    rate_3:"3 pts per $100", rate_6:"6 pts per $100", rate_3b:"3 pts per $100", rate_6b:"6 pts per $100", rate_1:"1 pt per $100", rate_2:"2 pts per $100",
+    rate_3:"5 pts per $100", rate_6:"10 pts per $100", rate_3b:"3 pts per $100", rate_6b:"6 pts per $100", rate_1:"1 pt per $100", rate_2:"2 pts per $100",
     countries_label:"Qualifying countries:",
     lbl_entry:"Entry", ttl_entry:"Membership & Requirements", entry_note:"Net HubSpot subscription meets or exceeds $400/month USD after discounts",
     entry_qualify:"To qualify, partners must:", req1:"Sign the HubSpot Solutions Partner Agreement (HSPPA)", req2:"Complete the Solutions Partner certification", req3:"Maintain >0 sourced points in a trailing 12-month period",
@@ -490,7 +554,7 @@ const T = {
     mt_src:"自带客户成交", mt_ast:"协助成交（HubSpot 开源，你协助完成）", mt_mgd:"托管（服务现有客户门户）",
     est_title:"积分估算器", est_label:"每月交易金额（美元）", est_mrr:"/月 MRR", est_note:"积分 = (MRR ÷ 100) × 倍率。东南亚倍率是标准的 2 倍。",
     card_src_std:"自带 — 标准", card_src_sea:"自带 — 东南亚", card_ast_std:"协助 — 标准", card_ast_sea:"协助 — 东南亚", card_mgd_std:"托管 — 标准", card_mgd_sea:"托管 — 东南亚",
-    rate_3:"每 $100 = 3 积分", rate_6:"每 $100 = 6 积分", rate_3b:"每 $100 = 3 积分", rate_6b:"每 $100 = 6 积分", rate_1:"每 $100 = 1 积分", rate_2:"每 $100 = 2 积分",
+    rate_3:"每 $100 = 5 积分", rate_6:"每 $100 = 10 积分", rate_3b:"每 $100 = 3 积分", rate_6b:"每 $100 = 6 积分", rate_1:"每 $100 = 1 积分", rate_2:"每 $100 = 2 积分",
     countries_label:"适用国家和地区：",
     lbl_entry:"加入条件", ttl_entry:"会员资格与要求", entry_note:"HubSpot 产品净订阅费用（折后）须达到或超过每月 400 美元",
     entry_qualify:"合作伙伴须满足以下条件：", req1:"签署 HubSpot 解决方案合作伙伴协议（HSPPA）", req2:"完成解决方案合作伙伴认证", req3:"在过去 12 个月内保持自带客户积分大于 0",
@@ -521,7 +585,7 @@ const T = {
     mt_src:"Sourced deal (คุณนำลูกค้ามาเอง)", mt_ast:"Assisted deal (HubSpot หาลูกค้า คุณช่วยปิด)", mt_mgd:"Managed (ดูแล Portal ลูกค้าเดิม)",
     est_title:"คำนวณคะแนน", est_label:"มูลค่าดีลต่อเดือน (USD)", est_mrr:"/เดือน MRR", est_note:"คะแนน = (MRR ÷ 100) × อัตรา อัตรา SEA มากกว่ามาตรฐาน 2 เท่า",
     card_src_std:"SOURCED — STD", card_src_sea:"SOURCED — SEA", card_ast_std:"ASSISTED — STD", card_ast_sea:"ASSISTED — SEA", card_mgd_std:"MANAGED — STD", card_mgd_sea:"MANAGED — SEA",
-    rate_3:"3 คะแนน ต่อ $100", rate_6:"6 คะแนน ต่อ $100", rate_3b:"3 คะแนน ต่อ $100", rate_6b:"6 คะแนน ต่อ $100", rate_1:"1 คะแนน ต่อ $100", rate_2:"2 คะแนน ต่อ $100",
+    rate_3:"5 คะแนน ต่อ $100", rate_6:"10 คะแนน ต่อ $100", rate_3b:"3 คะแนน ต่อ $100", rate_6b:"6 คะแนน ต่อ $100", rate_1:"1 คะแนน ต่อ $100", rate_2:"2 คะแนน ต่อ $100",
     countries_label:"ประเทศที่ได้รับสิทธิ์:",
     lbl_entry:"เงื่อนไขการเข้าร่วม", ttl_entry:"สมาชิกภาพและข้อกำหนด", entry_note:"ค่าสมัครจะได้รับการยกเว้นหากค่าสมัครสมาชิก HubSpot สุทธิ ≥ $400/เดือน (หลังหักส่วนลด)",
     entry_qualify:"พาร์ทเนอร์ต้องปฏิบัติตามเงื่อนไขต่อไปนี้:", req1:"ลงนามในสัญญา HubSpot Solutions Partner Agreement (HSPPA)", req2:"ผ่านการรับรอง Solutions Partner", req3:"รักษาคะแนน Sourced มากกว่า 0 ในช่วง 12 เดือนที่ผ่านมา",
@@ -552,7 +616,7 @@ const T = {
     mt_src:"Sourced deal (Anda membawa pelanggan)", mt_ast:"Assisted deal (HubSpot sumber, Anda bantu tutup)", mt_mgd:"Managed (layani portal pelanggan yang ada)",
     est_title:"Estimasi Poin", est_label:"Nilai deal per bulan (USD)", est_mrr:"/bln MRR", est_note:"Poin = (MRR ÷ 100) × tarif. Tarif SEA adalah 2× standar.",
     card_src_std:"SOURCED — STD", card_src_sea:"SOURCED — SEA", card_ast_std:"ASSISTED — STD", card_ast_sea:"ASSISTED — SEA", card_mgd_std:"MANAGED — STD", card_mgd_sea:"MANAGED — SEA",
-    rate_3:"3 poin per $100", rate_6:"6 poin per $100", rate_3b:"3 poin per $100", rate_6b:"6 poin per $100", rate_1:"1 poin per $100", rate_2:"2 poin per $100",
+    rate_3:"5 poin per $100", rate_6:"10 poin per $100", rate_3b:"3 poin per $100", rate_6b:"6 poin per $100", rate_1:"1 poin per $100", rate_2:"2 poin per $100",
     countries_label:"Negara yang memenuhi syarat:",
     lbl_entry:"Bergabung", ttl_entry:"Keanggotaan & Persyaratan", entry_note:"Langganan produk HubSpot bersih memenuhi atau melebihi $400/bulan USD setelah diskon",
     entry_qualify:"Untuk memenuhi syarat, mitra harus:", req1:"Menandatangani HubSpot Solutions Partner Agreement (HSPPA)", req2:"Menyelesaikan sertifikasi Solutions Partner", req3:"Mempertahankan poin sourced >0 dalam periode 12 bulan terakhir",
@@ -583,7 +647,7 @@ const T = {
     mt_src:"Sourced deal (bạn tự mang khách)", mt_ast:"Assisted deal (HubSpot tìm khách, bạn hỗ trợ chốt)", mt_mgd:"Managed (quản lý portal khách hàng hiện có)",
     est_title:"Ước tính điểm", est_label:"Giá trị giao dịch hàng tháng (USD)", est_mrr:"/tháng MRR", est_note:"Điểm = (MRR ÷ 100) × tỷ lệ. Tỷ lệ SEA gấp 2× tiêu chuẩn.",
     card_src_std:"SOURCED — TC", card_src_sea:"SOURCED — SEA", card_ast_std:"ASSISTED — TC", card_ast_sea:"ASSISTED — SEA", card_mgd_std:"MANAGED — TC", card_mgd_sea:"MANAGED — SEA",
-    rate_3:"3 điểm mỗi $100", rate_6:"6 điểm mỗi $100", rate_3b:"3 điểm mỗi $100", rate_6b:"6 điểm mỗi $100", rate_1:"1 điểm mỗi $100", rate_2:"2 điểm mỗi $100",
+    rate_3:"5 điểm mỗi $100", rate_6:"10 điểm mỗi $100", rate_3b:"3 điểm mỗi $100", rate_6b:"6 điểm mỗi $100", rate_1:"1 điểm mỗi $100", rate_2:"2 điểm mỗi $100",
     countries_label:"Quốc gia đủ điều kiện:",
     lbl_entry:"Điều kiện tham gia", ttl_entry:"Thành viên & Yêu cầu", entry_note:"Phí đăng ký HubSpot ròng đạt hoặc vượt $400/tháng USD sau chiết khấu",
     entry_qualify:"Để đủ điều kiện, đối tác phải:", req1:"Ký Hợp đồng Đối tác Giải pháp HubSpot (HSPPA)", req2:"Hoàn thành chứng chỉ Solutions Partner", req3:"Duy trì điểm sourced >0 trong vòng 12 tháng gần nhất",
@@ -615,7 +679,7 @@ const T = {
     mt_src:"소싱 딜 (파트너가 직접 고객 유치)", mt_ast:"지원 딜 (HubSpot 발굴, 파트너 클로징 지원)", mt_mgd:"관리형 (기존 고객 포털 서비스)",
     est_title:"포인트 계산기", est_label:"월 딜 금액 (USD)", est_mrr:"/월 MRR", est_note:"포인트 = (MRR ÷ 100) × 배율. SEA 배율은 표준의 2배입니다.",
     card_src_std:"소싱 — 표준", card_src_sea:"소싱 — SEA", card_ast_std:"지원 — 표준", card_ast_sea:"지원 — SEA", card_mgd_std:"관리 — 표준", card_mgd_sea:"관리 — SEA",
-    rate_3:"$100당 3포인트", rate_6:"$100당 6포인트", rate_3b:"$100당 3포인트", rate_6b:"$100당 6포인트", rate_1:"$100당 1포인트", rate_2:"$100당 2포인트",
+    rate_3:"$100당 5포인트", rate_6:"$100당 10포인트", rate_3b:"$100당 3포인트", rate_6b:"$100당 6포인트", rate_1:"$100당 1포인트", rate_2:"$100당 2포인트",
     countries_label:"적용 국가:",
     lbl_entry:"가입 조건", ttl_entry:"멤버십 및 요건", entry_note:"할인 후 HubSpot 순 구독료가 월 $400 USD 이상이면 멤버십 비용 면제",
     entry_qualify:"가입 요건:", req1:"HubSpot 솔루션 파트너 계약서(HSPPA) 서명", req2:"솔루션 파트너 인증 완료", req3:"최근 12개월 이내 소싱 포인트 0 초과 유지",
@@ -645,15 +709,58 @@ function setLang(lang) {
   });
 }
 
-function calcPts() {
-  var v = parseFloat(document.getElementById('dealVal').value) || 0;
+var dealType = 'sourced';
+var combos = {
+  'sourced':          [ { label: 'Sourced', std: 5, sea: 10 } ],
+  'assisted':         [ { label: 'Assisted', std: 3, sea: 6 } ],
+  'sourced+managed':  [ { label: 'Sourced', std: 5, sea: 10 }, { label: 'Managed', std: 1, sea: 2 } ],
+  'assisted+managed': [ { label: 'Assisted', std: 3, sea: 6 }, { label: 'Managed', std: 1, sea: 2 } ]
+};
+
+function setDealType(type) {
+  dealType = type;
+  ['sourced','assisted','sourced+managed','assisted+managed'].forEach(function(t) {
+    var btn = document.getElementById('tab-' + t);
+    if (!btn) return;
+    var desc = btn.querySelector('div:last-child');
+    if (t === type) {
+      btn.style.borderColor = '#FF7A59';
+      btn.style.background = 'rgba(255,122,89,.15)';
+      btn.style.color = '#fff';
+      btn.style.boxShadow = '0 0 0 3px rgba(255,122,89,.2)';
+      if (desc) desc.style.color = 'rgba(255,255,255,.7)';
+    } else {
+      btn.style.borderColor = 'rgba(255,255,255,.15)';
+      btn.style.background = 'transparent';
+      btn.style.color = '#AAAACC';
+      btn.style.boxShadow = 'none';
+      if (desc) desc.style.color = 'rgba(255,255,255,.3)';
+    }
+  });
+  updateEstimator();
+}
+
+function updateEstimator() {
+  var v = parseFloat(document.getElementById('mrrInput').value) || 0;
   var u = v / 100;
-  document.getElementById('r1').textContent = Math.round(u * 3) + ' pts';
-  document.getElementById('r2').textContent = Math.round(u * 6) + ' pts';
-  document.getElementById('r3').textContent = Math.round(u * 3) + ' pts';
-  document.getElementById('r4').textContent = Math.round(u * 6) + ' pts';
-  document.getElementById('r5').textContent = Math.round(u * 1) + ' pts';
-  document.getElementById('r6').textContent = Math.round(u * 2) + ' pts';
+  var rows = combos[dealType] || combos['sourced'];
+  var totalStd = 0, totalSea = 0;
+  var html = '';
+  rows.forEach(function(r, i) {
+    var std = Math.round(u * r.std);
+    var sea = Math.round(u * r.sea);
+    totalStd += std;
+    totalSea += sea;
+    var bg = i % 2 === 0 ? '#161626' : '#12122A';
+    html += '<div style="display:grid;grid-template-columns:1fr 100px 100px;padding:11px 14px;background:' + bg + ';border-bottom:1px solid rgba(255,255,255,.05);">' +
+      '<div style="font-size:13px;color:#AAAACC;">' + r.label + '<span style="font-size:10px;color:#555577;margin-left:6px;">' + r.std + ' pts / $100 std</span></div>' +
+      '<div style="font-size:14px;font-weight:600;color:#AAAACC;text-align:center;">' + std.toLocaleString() + '</div>' +
+      '<div style="font-size:14px;font-weight:600;color:var(--ff);text-align:center;">' + sea.toLocaleString() + '</div>' +
+      '</div>';
+  });
+  document.getElementById('est-breakdown').innerHTML = html;
+  document.getElementById('est-std').textContent = totalStd.toLocaleString();
+  document.getElementById('est-sea').textContent = totalSea.toLocaleString();
 }
 </script>
 
